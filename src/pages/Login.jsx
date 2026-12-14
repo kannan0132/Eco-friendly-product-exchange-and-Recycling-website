@@ -41,7 +41,7 @@ export default function Login({ notify }) {
     <div className="container" style={{ maxWidth: 460 }}>
       <div className="card">
         <h1 className="page-title" style={{ fontSize: '1.5rem', marginBottom: 6 }}>
-          Sign In to EcoLoop
+          Sign In to Eco
         </h1>
         <p className="page-subtitle" style={{ marginBottom: 20 }}>
           Access your eco dashboard, exchange requests, and recycling pickups.
@@ -70,7 +70,7 @@ export default function Login({ notify }) {
               className="form-control"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="harini@ecoloop.org"
+              placeholder="harini@eco.org"
               required
             />
           </div>
@@ -108,7 +108,7 @@ export default function Login({ notify }) {
                 type="button"
                 className="btn btn-outline btn-sm"
                 style={{ flex: 1 }}
-                onClick={() => handleQuickDemo('harini@ecoloop.org')}
+                onClick={() => handleQuickDemo('harini@eco.org')}
               >
                 <User size={14} /> Demo User (Harini)
               </button>
@@ -117,7 +117,7 @@ export default function Login({ notify }) {
         )}
 
         <p className="product-meta" style={{ marginTop: 18, textAlign: 'center' }}>
-          New to EcoLoop?{' '}
+          New to Eco?{' '}
           <Link to="/register" style={{ color: 'var(--primary)', fontWeight: 600 }}>
             Create an account
           </Link>

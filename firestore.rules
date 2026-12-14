@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() &&
-        request.auth.token.email == 'admin@ecoloop.org';
+        request.auth.token.email == 'admin@eco.org';
     }
 
     // Users collection: never allow storing passwords; only one fixed admin exists

@@ -1,4 +1,4 @@
-# EcoLoop — Eco-Friendly Product Exchange & Recycling Platform
+# Eco — Eco-Friendly Product Exchange & Recycling Platform
 
 A full-stack React + Firebase web application for swapping eco-friendly products, exploring recycling guidelines, scheduling waste pickups, and moderating community activity via an Admin Dashboard.
 

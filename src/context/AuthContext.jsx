@@ -16,7 +16,7 @@ import { SEED_USERS } from '../data/seedData';
 
 const AuthContext = createContext(null);
 
-export const ADMIN_EMAIL = 'admin@ecoloop.org';
+export const ADMIN_EMAIL = 'admin@eco.org';
 
 async function hashPassword(password) {
   const data = new TextEncoder().encode(password);
@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
               : {
                   uid: fbUser.uid,
                   email: fbUser.email,
-                  name: isSingleAdmin ? 'EcoLoop Admin' : fbUser.email.split('@')[0],
+                  name: isSingleAdmin ? 'Eco Admin' : fbUser.email.split('@')[0],
                   role: isSingleAdmin ? 'admin' : 'user',
                   ecoPoints: 50,
                 }
@@ -119,7 +119,7 @@ export function AuthProvider({ children }) {
         : {
             uid: cred.user.uid,
             email: cred.user.email,
-            name: isSingleAdmin ? 'EcoLoop Admin' : cred.user.email.split('@')[0],
+            name: isSingleAdmin ? 'Eco Admin' : cred.user.email.split('@')[0],
             role: isSingleAdmin ? 'admin' : 'user',
             ecoPoints: 50,
           };

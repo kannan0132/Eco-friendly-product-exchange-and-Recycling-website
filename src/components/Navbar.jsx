@@ -23,7 +23,7 @@ export default function Navbar() {
           <span className="brand-icon">
             <Leaf size={20} />
           </span>
-          <span>EcoLoop</span>
+          <span>Eco</span>
           <span className={`mode-pill ${isFirebaseConfigured ? 'live' : ''}`}>
             {isFirebaseConfigured ? 'Firebase Live' : 'Demo Mode'}
           </span>

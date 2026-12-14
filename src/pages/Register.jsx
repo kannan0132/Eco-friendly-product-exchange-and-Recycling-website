@@ -38,7 +38,7 @@ export default function Register({ notify }) {
     <div className="container" style={{ maxWidth: 480 }}>
       <div className="card">
         <h1 className="page-title" style={{ fontSize: '1.5rem', marginBottom: 6 }}>
-          Create EcoLoop Account
+          Create Eco Account
         </h1>
         <p className="page-subtitle" style={{ marginBottom: 20 }}>
           Join the sustainable exchange and recycling community.

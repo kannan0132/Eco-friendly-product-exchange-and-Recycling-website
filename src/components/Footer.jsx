@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Leaf size={18} />
-          <strong>EcoLoop</strong>
+          <strong>Eco</strong>
           <span>— Circular Product Exchange & Responsible Recycling</span>
         </div>
         <div style={{ display: 'flex', gap: 18 }}>

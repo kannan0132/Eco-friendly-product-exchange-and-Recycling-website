@@ -22,12 +22,12 @@ import {
 } from '../data/seedData';
 
 const KEYS = {
-  USERS: 'ecoloop_users',
-  PRODUCTS: 'ecoloop_products',
-  EXCHANGES: 'ecoloop_exchanges',
-  RECYCLING: 'ecoloop_recycling',
-  PICKUPS: 'ecoloop_pickups',
-  CURRENT_USER: 'ecoloop_current_user',
+  USERS: 'eco_users',
+  PRODUCTS: 'eco_products',
+  EXCHANGES: 'eco_exchanges',
+  RECYCLING: 'eco_recycling',
+  PICKUPS: 'eco_pickups',
+  CURRENT_USER: 'eco_current_user',
 };
 
 function readLocal(key, seed) {
