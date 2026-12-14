@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'admin@ecoloop.org';
+    }
+
+    // Users collection: never allow storing passwords; only one fixed admin exists
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user'
+        && !('password' in request.resource.data);
+      allow update: if isSignedIn()
+        && !('password' in request.resource.data)
+        && request.resource.data.role == resource.data.role
+        && (isAdmin() || request.auth.uid == userId);
+      allow delete: if isAdmin();
+    }
+
+    // Products collection: authenticated users create; only owner or admin edit/delete
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Exchange requests: only receiver (ownerId) can accept or reject
+    match /exchanges/{exchangeId} {
+      allow read: if isSignedIn() && (
+        resource.data.requesterId == request.auth.uid ||
+        resource.data.ownerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isSignedIn()
+        && request.resource.data.requesterId == request.auth.uid
+        && request.resource.data.ownerId != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isSignedIn()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.requesterId == resource.data.requesterId
+        && request.resource.data.productId == resource.data.productId
+        && (
+          isAdmin() ||
+          (
+            resource.data.ownerId == request.auth.uid &&
+            request.resource.data.status in ['accepted', 'rejected', 'completed']
+          ) ||
+          (
+            resource.data.requesterId == request.auth.uid &&
+            resource.data.status == 'accepted' &&
+            request.resource.data.status == 'completed'
+          )
+        );
+      allow delete: if isSignedIn() && (
+        resource.data.requesterId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Recycling guidelines: public read, admin-only write
+    match /recyclingContent/{contentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Pickup requests: addresses & details only readable by owner or admin
+    match /pickupRequests/{pickupId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isSignedIn() && (
+        isAdmin() ||
+        (resource.data.userId == request.auth.uid && request.resource.data.status == 'cancelled')
+      );
+      allow delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+    }
+  }
+}
