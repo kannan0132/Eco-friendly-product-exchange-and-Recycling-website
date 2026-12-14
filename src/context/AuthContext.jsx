@@ -130,33 +130,16 @@ export function AuthProvider({ children }) {
     initLocalStore();
     const users = JSON.parse(localStorage.getItem(KEYS.USERS) || JSON.stringify(SEED_USERS));
     const found = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
-    if (!found) {
+    if (!found || !found.passwordHash) {
       throw new Error('Invalid email or password.');
     }
-    if (found.passwordHash) {
-      const incomingHash = await hashPassword(password);
-      if (found.passwordHash !== incomingHash) {
-        throw new Error('Invalid email or password.');
-      }
+    const incomingHash = await hashPassword(password);
+    if (found.passwordHash !== incomingHash) {
+      throw new Error('Invalid email or password.');
     }
     const isSingleAdmin = found.email.toLowerCase() === ADMIN_EMAIL;
     const { passwordHash: _ph, ...rest } = found;
     const sessionUser = { ...rest, role: isSingleAdmin ? 'admin' : 'user' };
-    localStorage.setItem(KEYS.CURRENT_USER, JSON.stringify(sessionUser));
-    setUser(sessionUser);
-    return sessionUser;
-  }
-
-  async function quickDemoLogin(email) {
-    if (email.toLowerCase() === ADMIN_EMAIL) {
-      throw new Error('Admin must sign in with the admin ID and password.');
-    }
-    initLocalStore();
-    const users = JSON.parse(localStorage.getItem(KEYS.USERS) || JSON.stringify(SEED_USERS));
-    const found = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
-    if (!found) throw new Error('Demo user not found.');
-    const { passwordHash: _ph, ...rest } = found;
-    const sessionUser = { ...rest, role: 'user' };
     localStorage.setItem(KEYS.CURRENT_USER, JSON.stringify(sessionUser));
     setUser(sessionUser);
     return sessionUser;
@@ -192,7 +175,6 @@ export function AuthProvider({ children }) {
         isFirebaseConfigured,
         register,
         login,
-        quickDemoLogin,
         logout,
         updateProfile,
       }}

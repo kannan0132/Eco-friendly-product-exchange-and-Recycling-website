@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogIn, Shield, User } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login({ notify }) {
-  const { login, quickDemoLogin, isFirebaseConfigured } = useAuth();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -23,17 +23,6 @@ export default function Login({ notify }) {
       setError(err.message || 'Login failed');
     } finally {
       setBusy(false);
-    }
-  }
-
-  async function handleQuickDemo(demoEmail) {
-    setError('');
-    try {
-      const u = await quickDemoLogin(demoEmail);
-      notify(`Signed in as ${u.name} (${u.role})`);
-      navigate(u.role === 'admin' ? '/admin' : '/dashboard');
-    } catch (err) {
-      setError(err.message);
     }
   }
 
@@ -91,30 +80,6 @@ export default function Login({ notify }) {
             <LogIn size={16} /> {busy ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
-        {!isFirebaseConfigured && (
-          <div
-            style={{
-              marginTop: 20,
-              paddingTop: 16,
-              borderTop: '1px solid var(--border)',
-            }}
-          >
-            <p className="product-meta" style={{ marginBottom: 10, fontWeight: 600 }}>
-              Quick Demo Access (Local Mode):
-            </p>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                style={{ flex: 1 }}
-                onClick={() => handleQuickDemo('harini@eco.org')}
-              >
-                <User size={14} /> Demo User (Harini)
-              </button>
-            </div>
-          </div>
-        )}
 
         <p className="product-meta" style={{ marginTop: 18, textAlign: 'center' }}>
           New to Eco?{' '}
